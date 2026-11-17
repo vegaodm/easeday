@@ -1,382 +1,212 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Support — Spendly Pocket Assistant</title>
-<meta name="description" content="Support and frequently asked questions for Spendly Pocket Assistant, a local-first personal assistant for iPhone.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support — EaseDay</title>
 <style>
-  :root {
-    color-scheme: light dark;
-    --fg: #14161a;
-    --muted: #5b6472;
-    --bg: #ffffff;
-    --card: #f5f6f8;
-    --line: #e3e6ec;
-    --accent: #0b6bff;
-  }
+  :root { --bg:#f6f7f9; --card:#fff; --text:#1c1c1e; --muted:#6b6e76; --accent:#2f3aa8; --border:#e3e5ea; }
   @media (prefers-color-scheme: dark) {
-    :root {
-      --fg: #eef1f6;
-      --muted: #a3adbd;
-      --bg: #0e1116;
-      --card: #171b22;
-      --line: #262c36;
-      --accent: #6aa8ff;
-    }
+    :root { --bg:#0b0c0e; --card:#16171a; --text:#f2f2f4; --muted:#a0a3ab; --accent:#8f9bff; --border:#2b2d33; }
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    padding: 40px 20px 80px;
-    background: var(--bg);
-    color: var(--fg);
-    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-    -webkit-text-size-adjust: 100%;
-  }
-  main { max-width: 720px; margin: 0 auto; }
-  header { margin-bottom: 32px; }
-  .badge {
-    display: inline-block;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: .02em;
-    color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 12%, transparent);
-    padding: 4px 10px;
-    border-radius: 999px;
-    margin-bottom: 14px;
-  }
-  h1 { font-size: 32px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.02em; }
-  .sub { color: var(--muted); margin: 0; }
-  h2 { font-size: 20px; margin: 36px 0 10px; letter-spacing: -0.01em; }
-  h3 { font-size: 16px; margin: 22px 0 6px; }
-  p { margin: 8px 0; }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 18px 20px;
-    margin: 20px 0;
-  }
-  .card p:first-child { margin-top: 0; }
-  .card p:last-child { margin-bottom: 0; }
-  details { border-bottom: 1px solid var(--line); padding: 12px 0; }
-  details:last-of-type { border-bottom: 0; }
-  summary { cursor: pointer; font-weight: 600; }
-  summary::-webkit-details-marker { display: none; }
-  summary::before { content: "▸ "; color: var(--muted); }
-  details[open] summary::before { content: "▾ "; }
-  details p, details ul { color: var(--fg); }
-  ul { padding-left: 20px; }
-  li { margin: 6px 0; }
-  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; }
-  a { color: var(--accent); }
-  .cta {
-    display: inline-block;
-    margin-top: 10px;
-    padding: 10px 16px;
-    border-radius: 10px;
-    background: var(--accent);
-    color: #fff;
-    text-decoration: none;
-    font-weight: 600;
-  }
-  footer {
-    margin-top: 48px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 14px;
-  }
-  nav a { margin-right: 16px; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+         background:var(--bg); color:var(--text); line-height:1.7; }
+  .container { max-width:780px; margin:0 auto; padding:44px 22px 80px; }
+  .logo { display:flex; align-items:center; gap:10px; font-size:19px; font-weight:700; color:var(--accent); margin-bottom:14px; }
+  h1 { font-size:34px; margin:0 0 6px; letter-spacing:-0.02em; }
+  .meta { color:var(--muted); font-size:15px; margin:0 0 18px; }
+  .intro { font-size:18px; }
+  section { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px; margin-bottom:14px; }
+  h2 { font-size:19px; margin:0 0 10px; }
+  p { margin:8px 0; }
+  a { color:var(--accent); }
+  .lang-switch { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:14px; font-size:15px; }
+  .lang-switch button { background:none; border:none; padding:4px 0; font:inherit; cursor:pointer; color:var(--muted); }
+  .lang-switch button.active { color:var(--accent); font-weight:700; }
+  .lang-page { display:none; }
+  .lang-page.is-active { display:block; }
+  footer { margin-top:28px; text-align:center; color:var(--muted); font-size:14px; }
 </style>
 </head>
 <body>
-<main>
+<div class="container">
   <header>
-    <span class="badge">Support</span>
-    <h1>Spendly Pocket Assistant</h1>
-    <p class="sub">A local-first personal assistant for iPhone. Type or dictate a message; everything is stored on your device.</p>
-    <nav class="sub" style="margin-top:14px">
-      <a href="./index.html">Privacy policy</a>
-      <a href="mailto:vegaodm@outlook.com">Contact</a>
+    <div class="logo">✦ EaseDay</div>
+    <nav class="lang-switch" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+      <button type="button" data-lang="de" aria-pressed="false">Deutsch</button>
+      <button type="button" data-lang="fr" aria-pressed="false">Français</button>
+      <button type="button" data-lang="it" aria-pressed="false">Italiano</button>
+      <button type="button" data-lang="es" aria-pressed="false">Español</button>
+      <button type="button" data-lang="nl" aria-pressed="false">Nederlands</button>
+      <button type="button" data-lang="zh-Hans" aria-pressed="false">简体中文</button>
+      <button type="button" data-lang="zh-Hant" aria-pressed="false">繁體中文</button>
+      <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
     </nav>
   </header>
-
-  <div class="card">
-    <p><strong>Need help?</strong> Email
-    <a href="mailto:vegaodm@outlook.com">vegaodm@outlook.com</a> and include your iOS
-    version, the app version (Settings → About) and, if a reply failed, whether
-    the companion app had a model loaded. We usually answer within two business days.</p>
-    <a class="cta" href="mailto:vegaodm@outlook.com?subject=Pocket%20Assistant%20support">Email support</a>
+  <div class="lang-page" data-lang="en">
+    <h1>Support</h1>
+    <p class="meta">App version: 1.0 (Build 1) · Page updated: 17 November 2026</p>
+    <p class="intro">EaseDay is a pain diary for one person, on one device. These are the answers to the questions that come up most often.</p>
+    <section><h2>How do I record pain?</h2><p>Tap the part of the body that hurts. If that area is still hurting, its record opens instead of a new one.</p><p>Choose a number from 0 to 10 — 0 is no pain and 10 is the worst pain you can imagine.</p><p>Tap Save. That is the whole record; a note, a photo, a voice note and the optional feeling words are all extras.</p></section>
+    <section><h2>How do I mark that the pain has stopped?</h2><p>Tap the coloured marker on the figure, or the record in the list, then tap Stop pain.</p><p>The marker fades to a hollow circle: the episode is kept in your history, it just is not hurting now.</p></section>
+    <section><h2>How do I add my own pain site?</h2><p>In the body card, tap Add my pain site, then tap the exact spot on the figure and give it a name, for example "left heel, inside".</p><p>It is saved and can be used again like any other area.</p></section>
+    <section><h2>How do I make everything bigger, or change the language?</h2><p>Settings, at the bottom of the home screen.</p><p>Font Size has Small / Medium / Large. Medium is already 22pt and follows your system text size; Large is one step bigger.</p><p>Language lists all nine languages, each written in its own language.</p></section>
+    <section><h2>Where are my photos and voice notes?</h2><p>In the app's own folder: open the Files app, then On My iPhone → EaseDay → EaseDayMedia.</p><p>File names start with the record number and include the date and time, so a file you copy out still says where it belongs.</p></section>
+    <section><h2>How do I back up my records?</h2><p>Settings → Data → Export data. The backup is the database file; keep it somewhere safe.</p><p>Photos and voice notes are not inside that file — copy the EaseDayMedia folder from the Files app as well if you want them.</p><p>Import data replaces everything currently in the app, so export first if you are unsure.</p></section>
+    <section><h2>What does EaseDay Member unlock?</h2><p>The free version saves up to 8 pain records. Member removes that limit; everything else is free for everyone.</p><p>It is a one-time purchase, not a subscription: nothing renews and there is nothing to cancel.</p><p>Already bought it on another device? Settings → EaseDay Member → Restore Purchases.</p></section>
+    <section><h2>Is my data sent anywhere?</h2><p>No. EaseDay has no account and no server, and it makes no network requests.</p><p>Sharing a record, saving a JSON file or opening Pocket LLM happens only when you tap it.</p></section>
+    <section><h2>The app is not a doctor. Who should I ask about my pain?</h2><p>EaseDay only records what you feel. For anything urgent, new or worrying, please contact a healthcare professional.</p></section>
+    <section><h2>Contact</h2><p>Email: vegaodm@outlook.com</p><p>Please include your iOS version and the app version above; it makes the answer faster.</p></section>
   </div>
-
-  <h2>Getting started</h2>
-  <details open>
-    <summary>Do I need another app?</summary>
-    <p>Yes. Pocket Assistant does not include a language model. Install one of our two
-    companion apps on the same iPhone and load a model there:</p>
-    <ul>
-      <li><strong>Pocket LLM Chat</strong> — choose between LFM3 1.7B (about 1.0&nbsp;GB,
-          recommended) and Bonsai 2B (about 1.2&nbsp;GB).</li>
-      <li><strong>Pocket LLMG</strong> — Gemma 4 E2B Instruct (text-only, 4-bit, about
-          2.5&nbsp;GiB); it ships this one model.</li>
-    </ul>
-    <p>Then in Pocket Assistant open Settings → Assistant provider and pick the app you
-    installed. Both apps must be signed by the same developer so they can share the
-    hand-off folder. Only one is needed; you can switch between them at any time.</p>
-  </details>
-  <details>
-    <summary>Which model should I use?</summary>
-    <p>It depends on the app you installed, and Settings → Recommended model always
-    names the right one for the provider you picked.</p>
-    <ul>
-      <li><strong>Pocket LLM Chat — LFM3 1.7B</strong> is recommended: it follows the
-          structured answer format reliably, including dates in your local timezone.
-          <strong>Bonsai 2B</strong> is supported and uses much less memory, but it
-          skips the structured part more often; Pocket Assistant then falls back to
-          reading your message directly, so records are still saved — you just get no
-          written summary.</li>
-      <li><strong>Pocket LLMG — Gemma 4 E2B Instruct</strong> is the only model that app
-          offers, so there is nothing to choose.</li>
-    </ul>
-  </details>
-  <details>
-    <summary>How should I phrase a message?</summary>
-    <p>Records keep your own wording and language; nothing is translated. The app interface
-    itself is English.</p>
-    <p>One thing per message works best:</p>
-    <ul>
-      <li>“Remind me to send the invoice tomorrow at 9 AM”</li>
-      <li>“I spent 68 CNY on lunch with the team”</li>
-      <li>“Meeting with Tom on Friday at 9 AM about the mobile release”</li>
-      <li>“Idea: a weekly review every Friday afternoon”</li>
-      <li>“Note that the office Wi-Fi password is on the fridge”</li>
-    </ul>
-    <p>To choose the kind, lead with the word:</p>
-    <ul>
-      <li><strong>Note</strong> — “Note that…”, “记录：…”, “记一下：…” keeps information
-          you want to find again (a fact, a summary, a phone number).</li>
-      <li><strong>Idea</strong> — “Idea:…”, “想法：…”, “灵感：…” records something to
-          explore later (a possibility, a suggestion, a “what if”).</li>
-      <li><strong>Task</strong> — “Remind me…”, “提醒我…”, “记得…” adds a to-do, with a
-          due time when you give one.</li>
-    </ul>
-    <p>Ask a question and say you want it kept, and the answer is filed as a note or as
-    ideas:</p>
-    <ul>
-      <li>“Explain daylight saving time in two sentences and save it as a note”</li>
-      <li>“解释一下为什么手机会发热，然后记一下”</li>
-      <li>“Give me three ideas for a weekend trip nearby and save them as ideas”</li>
-      <li>“帮我想几个减少开会的方法，存成想法”</li>
-    </ul>
-    <p>The note keeps a short summary, not the whole answer, so it stays readable next to
-    your other records.</p>
-
-    <h3>Building a knowledge base</h3>
-    <p>Ask for the same shape every time and the notes stay findable:</p>
-    <ul>
-      <li>name the subject: “Save a note titled <em>Compound interest</em>: what it is and
-          how it compounds, two sentences, tagged finance”</li>
-      <li>or in Chinese: “把复利是什么、怎么算的存成 note，标题就叫「复利」，加标签 finance”</li>
-      <li>ask for a summary, not a copy: “two sentences, standalone” keeps the record
-          readable months later</li>
-      <li>brainstorm into separate records: “three ideas for cutting meetings, save as
-          ideas, tag productivity”</li>
-    </ul>
-    <p>Find them again with the Search tab: full-text search covers the title, body and
-    tags, and the Records tab filters by Notes or Ideas.</p>
-
-    <p>To collect material on a topic, name the topic, say you want a note, and add a tag:</p>
-    <ul>
-      <li>“以「分布式一致性」为主题整理成一条 note，两个要点，标签 distributed”</li>
-      <li>“Notes on compound interest — three bullets, tag finance”</li>
-      <li>“分别给 CI/CD 和蓝绿部署各写一条 note，标签 devops”</li>
-    </ul>
-    <p>The companion app runs on your iPhone and has no internet access, so a note holds what
-    the model already knows — it cannot look up today's news. Ask it to flag uncertainty when
-    the topic is niche: “如果不确定就写明”.</p>
-    <p>A paragraph that mixes a meeting, a person and an expense is harder for a
-    small model and produces rougher records.</p>
-  </details>
-
-  <h2>Records</h2>
-  <details open>
-    <summary>How do I put a record aside without deleting it?</summary>
-    <p>Swipe a row rightwards (from its left edge) and tap <strong>Archive</strong>.
-    Archived records leave the list and stop reminding you, but they are kept: the toolbar
-    menu at the top left switches the whole screen to <em>Archived</em>, where swiping the
-    other way brings one back with <strong>Unarchive</strong>.</p>
-  </details>
-  <details>
-    <summary>I deleted something by accident</summary>
-    <p>Delete only moves a record to the <em>Deleted</em> view in the same toolbar menu.
-    Swipe it and tap <strong>Restore</strong> to bring it back. Nothing is removed for good
-    until you delete it from there (<strong>Delete forever</strong>), empty the Deleted
-    view, or erase all data.</p>
-  </details>
-  <details>
-    <summary>How do I delete everything at once?</summary>
-    <p>The toolbar menu in Records has <strong>Empty Deleted…</strong> (only the deleted
-    records) and <strong>Delete All Records…</strong> (active, archived and deleted). Both
-    show how many records they will remove and ask for confirmation. Settings → Erase all
-    data goes further and also removes the conversation and any pending request.</p>
-  </details>
-  <details>
-    <summary>Can I keep a conversation from the companion app as a record?</summary>
-    <p>Yes, from the other side: in Pocket LLM Chat or Pocket LLMG choose
-    <em>Send chat to Pocket Assistant</em> in the “…” menu. The conversation arrives in
-    Records as a note you can edit, search and delete like any other record.</p>
-  </details>
-  <details>
-    <summary>What does “Updated 1 record” mean?</summary>
-    <p>A reply that changed a record you already had — for example “change the meeting to
-    6PM” — merges into the existing row instead of creating a second one. “Saved” means new
-    records were added; “Updated” means existing ones were changed.</p>
-  </details>
-
-  <h2>Reminders and widgets</h2>
-  <details open>
-    <summary>How do I get a reminder?</summary>
-    <p>Allow notifications when the app asks (or turn them on in iOS Settings → Pocket
-    Assistant), then save a task with a due time or an event with a start time. The
-    notification arrives at that time and tapping it opens the record. Up to 60 reminders
-    are scheduled at once — soonest first; the rest are scheduled as earlier ones pass.</p>
-  </details>
-  <details>
-    <summary>How do I add a widget?</summary>
-    <p>Long-press the Home Screen, tap +, and search for Pocket Assistant. Three widgets are
-    available in the small and medium sizes: <strong>Quick Ask</strong> (opens the
-    composer), <strong>Records</strong> (recent records) and <strong>Search</strong> (jumps
-    straight to search). They read the same local database and show titles and dates
-    only.</p>
-  </details>
-
-  <h2>Dictation</h2>
-  <details open>
-    <summary>How do I dictate instead of typing?</summary>
-    <p>Press and hold the microphone to the left of the message field, speak, then release. The
-    text appears in the field — edit it if you like, then tap send. Nothing is sent until you do:
-    dictation only fills the composer.</p>
-  </details>
-  <details>
-    <summary>Which transcription should I choose?</summary>
-    <p>Settings → Voice input offers two options:</p>
-    <ul>
-      <li><strong>Whisper tiny.en</strong> — a model downloaded once (about 40&nbsp;MB) from
-      Hugging Face, or its mirror if that host is unreachable. Transcription then runs entirely on
-      the iPhone, including in airplane mode. Audio is never uploaded and never stored. This is the
-      private default.</li>
-      <li><strong>Apple Speech</strong> — the recogniser built into iOS. Nothing to download, but
-      Apple's speech services are involved: their privacy terms apply and recognition may use
-      network data. Pick this if you would rather not download a model.</li>
-    </ul>
-    <p>You can switch at any time; the model you downloaded stays until you delete it.</p>
-  </details>
-  <details>
-    <summary>Why did it ask to download something?</summary>
-    <p>Whisper is an on-device model, so the first dictation needs it locally. The prompt offers
-    three choices: download Whisper (about 40&nbsp;MB), use Apple Speech instead, or cancel. If the
-    main model host is unreachable the app switches to a mirror automatically, and the download
-    can be resumed from Settings → Voice input.</p>
-  </details>
-  <details>
-    <summary>Does dictation need the internet?</summary>
-    <p>Whisper: only for that first download. Apple Speech: no download, but Apple's recogniser
-    may use network data under their terms.</p>
-  </details>
-  <details>
-    <summary>Is my voice uploaded anywhere?</summary>
-    <p>With Whisper: no. Audio is transcribed on the device and discarded — never stored, never
-    sent to the companion app, never used for training. With Apple Speech, the audio is handled by
-    iOS speech recognition, which is governed by Apple's terms rather than ours.</p>
-  </details>
-  <details>
-    <summary>The microphone button is greyed out</summary>
-    <p>Apple Speech may be unavailable for your region or locale, and Whisper needs its model.
-    Open Settings → Voice input: download the model, or switch the option. The keyboard always
-    works.</p>
-  </details>
-  <details>
-    <summary>Dictation stopped after a second or two</summary>
-    <p>Recording ends automatically after about 1.2&nbsp;seconds of silence, and stops at 60
-    seconds. Speak in one go, or press again for another sentence — the new text is appended to
-    what you already have.</p>
-  </details>
-  <details>
-    <summary>It misheard a word</summary>
-    <p>Fix it in the field before sending — that is exactly why the transcript is editable.
-    Short, single-topic sentences transcribe best, which also makes the records cleaner.</p>
-  </details>
-  <details>
-    <summary>Which languages can I dictate?</summary>
-    <p>English in this version. Typed input can be any language; the records keep whatever
-    language you wrote in.</p>
-  </details>
-
-  <h2>Common questions</h2>
-  <details>
-    <summary>Why does the app jump to another app and come back?</summary>
-    <p>iOS allows only one app to be in the foreground, and the model lives in the
-    companion app (Pocket LLM Chat or Pocket LLMG). Pocket Assistant writes your message
-    to a shared folder, opens that app, waits for it to finish, and it hands the reply
-    back. Pocket Assistant then updates the bubble. The companion app shows a short
-    “Generating a reply…” screen during that hand-off instead of its own chat history.</p>
-  </details>
-  <details>
-    <summary>The reply says it was saved but the model wrote nothing</summary>
-    <p>That is the fallback: the model did not return a usable structured answer, so
-    Pocket Assistant read your own message and saved the record itself. Nothing is
-    lost; the record is marked for review in Records.</p>
-  </details>
-  <details>
-    <summary>What is the free limit?</summary>
-    <p>50 records. Reading, searching, editing and exporting are always free; the
-    cap only applies to new records. One one-time purchase removes it, with no
-    subscription.</p>
-  </details>
-  <details>
-    <summary>I bought the unlock on another iPhone</summary>
-    <p>Open Settings → Restore Purchases while signed in with the same Apple Account,
-    or use the Restore button on the unlock screen.</p>
-  </details>
-  <details>
-    <summary>Where is my data? Can I back it up?</summary>
-    <p>Everything is in a local database on your iPhone; there is no account and no
-    cloud copy. Use Settings → Export backup to write a JSON file wherever you like,
-    and Import backup to restore it on another device.</p>
-  </details>
-  <details>
-    <summary>How do I delete everything?</summary>
-    <p>Settings → <em>Erase all data</em> removes every record, message and pending request
-    from the device immediately. To clear records only, use the Records toolbar menu
-    (<em>Empty Deleted…</em> or <em>Delete All Records…</em>). Deleting the app also removes
-    its data.</p>
-  </details>
-  <details>
-    <summary>Troubleshooting a request that never finishes</summary>
-    <p>If a bubble stays on “Waiting for …”, check in this order:</p>
-    <ul>
-      <li>The companion app shows as <em>Installed</em> and has a model loaded (not only
-          downloaded).</li>
-      <li>Settings → Assistant provider is set to the app you installed, and “Shared
-          storage” reads Ready.</li>
-      <li>Both apps were updated from the same developer account, then relaunch
-          both.</li>
-      <li>After 120 seconds the bubble offers <em>Check result</em> and
-          <em>Retry</em>; a retry gets a fresh request.</li>
-    </ul>
-  </details>
-
-  <h2>Privacy</h2>
-  <p>Pocket Assistant has no account, no analytics and no server. Read the full
-  <a href="./index.html">privacy policy</a>.</p>
-
-  <footer>
-    <nav><a href="./index.html">Privacy</a><a href="./support.html">Support</a></nav>
-    <p>© 2026 Spendly · <a href="mailto:vegaodm@outlook.com">vegaodm@outlook.com</a></p>
-  </footer>
-</main>
+  <div class="lang-page" data-lang="de">
+    <h1>Hilfe</h1>
+    <p class="meta">App-Version: 1.0 (Build 1) · Seite aktualisiert: 17. November 2026</p>
+    <p class="intro">EaseDay ist ein Schmerztagebuch für eine Person auf einem Gerät. Hier stehen die Antworten auf die häufigsten Fragen.</p>
+    <section><h2>Wie halte ich Schmerzen fest?</h2><p>Tippen Sie auf die schmerzende Körperstelle. Wenn es dort noch weh tut, öffnet sich der bestehende Eintrag statt eines neuen.</p><p>Wählen Sie eine Zahl von 0 bis 10 — 0 heißt keine Schmerzen, 10 die stärksten vorstellbaren Schmerzen.</p><p>Tippen Sie auf Speichern. Das ist der ganze Eintrag; Notiz, Foto, Sprachnotiz und die optionalen Gefühlswörter sind Zusätze.</p></section>
+    <section><h2>Wie markiere ich, dass die Schmerzen aufgehört haben?</h2><p>Tippen Sie auf die farbige Markierung in der Figur oder auf den Eintrag in der Liste und dann auf „Schmerzen beendet“.</p><p>Die Markierung wird zum hohlen Kreis: Der Eintrag bleibt im Verlauf, es tut nur gerade nicht mehr weh.</p></section>
+    <section><h2>Wie füge ich eine eigene Schmerzstelle hinzu?</h2><p>In der Körperkarte auf „Eigene Schmerzstelle“ tippen, dann die genaue Stelle antippen und benennen, zum Beispiel „linke Ferse, innen“.</p><p>Sie wird gespeichert und ist danach wie jede andere Stelle nutzbar.</p></section>
+    <section><h2>Wie mache ich alles größer oder wechsle die Sprache?</h2><p>Einstellungen, unten auf dem Startbildschirm.</p><p>Schriftgröße: Klein / Mittel / Groß. Mittel ist bereits 22 pt und folgt Ihrer Systemschriftgröße; Groß ist eine Stufe mehr.</p><p>Sprache listet alle neun Sprachen, jede in ihrer eigenen Schrift.</p></section>
+    <section><h2>Wo sind meine Fotos und Sprachnotizen?</h2><p>Im eigenen Ordner der App: Dateien-App → Auf meinem iPhone → EaseDay → EaseDayMedia.</p><p>Dateinamen beginnen mit der Eintragsnummer und enthalten Datum und Uhrzeit.</p></section>
+    <section><h2>Wie sichere ich meine Einträge?</h2><p>Einstellungen → Daten → Daten exportieren. Die Sicherung ist die Datenbankdatei; bewahren Sie sie sicher auf.</p><p>Fotos und Sprachnotizen sind nicht in dieser Datei — kopieren Sie zusätzlich den Ordner EaseDayMedia aus der Dateien-App.</p><p>Daten importieren ersetzt alles, was gerade in der App ist. Exportieren Sie im Zweifel zuerst.</p></section>
+    <section><h2>Was schaltet EaseDay Mitglied frei?</h2><p>Die kostenlose Version speichert bis zu 8 Schmerzeinträge. Mit der Mitgliedschaft entfällt diese Grenze; alles andere ist für alle frei.</p><p>Es ist ein einmaliger Kauf, kein Abo: Nichts verlängert sich, es gibt nichts zu kündigen.</p><p>Schon auf einem anderen Gerät gekauft? Einstellungen → EaseDay Mitglied → Käufe wiederherstellen.</p></section>
+    <section><h2>Werden meine Daten irgendwohin gesendet?</h2><p>Nein. EaseDay hat kein Konto und keinen Server und stellt keine Netzwerkanfragen.</p><p>Teilen, JSON speichern oder Pocket LLM öffnen passiert nur, wenn Sie es antippen.</p></section>
+    <section><h2>Die App ist kein Arzt. Wen frage ich bei Schmerzen?</h2><p>EaseDay hält nur fest, was Sie spüren. Bei akuten, neuen oder beunruhigenden Schmerzen wenden Sie sich bitte an medizinisches Fachpersonal.</p></section>
+    <section><h2>Kontakt</h2><p>E-Mail: vegaodm@outlook.com</p><p>Bitte nennen Sie Ihre iOS-Version und die App-Version oben; das beschleunigt die Antwort.</p></section>
+  </div>
+  <div class="lang-page" data-lang="fr">
+    <h1>Assistance</h1>
+    <p class="meta">Version de l'app : 1.0 (Build 1) · Page mise à jour : 17 novembre 2026</p>
+    <p class="intro">EaseDay est un journal de douleur pour une personne, sur un appareil. Voici les réponses aux questions les plus fréquentes.</p>
+    <section><h2>Comment enregistrer une douleur ?</h2><p>Touchez la zone du corps qui fait mal. Si cette zone est déjà douloureuse, son enregistrement s'ouvre au lieu d'en créer un nouveau.</p><p>Choisissez un nombre de 0 à 10 — 0 = aucune douleur, 10 = la douleur la plus forte imaginable.</p><p>Touchez Enregistrer. C'est tout ; la note, la photo, la note vocale et les mots d'émotion sont facultatifs.</p></section>
+    <section><h2>Comment indiquer que la douleur a cessé ?</h2><p>Touchez la pastille colorée sur la silhouette, ou l'enregistrement dans la liste, puis « La douleur a cessé ».</p><p>La pastille devient un cercle vide : l'épisode reste dans l'historique, il ne fait simplement plus mal.</p></section>
+    <section><h2>Comment ajouter mon propre point de douleur ?</h2><p>Dans la carte du corps, touchez « Mon propre point de douleur », puis l'endroit exact et donnez-lui un nom, par exemple « talon gauche, intérieur ».</p><p>Il est enregistré et réutilisable comme n'importe quelle zone.</p></section>
+    <section><h2>Comment agrandir le texte ou changer de langue ?</h2><p>Réglages, en bas de l'écran d'accueil.</p><p>Taille du texte : Petit / Moyen / Grand. Moyen fait déjà 22 pt et suit la taille système ; Grand ajoute un cran.</p><p>Langue liste les neuf langues, chacune écrite dans sa propre langue.</p></section>
+    <section><h2>Où sont mes photos et notes vocales ?</h2><p>Dans le dossier de l'app : app Fichiers → Sur mon iPhone → EaseDay → EaseDayMedia.</p><p>Les noms commencent par le numéro de l'enregistrement et contiennent la date et l'heure.</p></section>
+    <section><h2>Comment sauvegarder mes enregistrements ?</h2><p>Réglages → Données → Exporter les données. La sauvegarde est le fichier de base de données ; gardez-le en lieu sûr.</p><p>Les photos et notes vocales ne sont pas dans ce fichier — copiez aussi le dossier EaseDayMedia depuis Fichiers.</p><p>Importer des données remplace tout ce qui est dans l'app : exportez d'abord en cas de doute.</p></section>
+    <section><h2>Que débloque Membre EaseDay ?</h2><p>La version gratuite enregistre jusqu'à 8 enregistrements de douleur. Membre supprime cette limite ; tout le reste est gratuit.</p><p>C'est un achat unique, pas un abonnement : rien ne se renouvelle et il n'y a rien à résilier.</p><p>Déjà acheté sur un autre appareil ? Réglages → Membre EaseDay → Restaurer les achats.</p></section>
+    <section><h2>Mes données sont-elles envoyées quelque part ?</h2><p>Non. EaseDay n'a ni compte ni serveur et ne fait aucune requête réseau.</p><p>Partager, enregistrer un JSON ou ouvrir Pocket LLM n'a lieu que si vous le touchez.</p></section>
+    <section><h2>L'app n'est pas un médecin. À qui parler de ma douleur ?</h2><p>EaseDay note seulement ce que vous ressentez. Pour toute douleur urgente, nouvelle ou inquiétante, contactez un professionnel de santé.</p></section>
+    <section><h2>Contact</h2><p>E-mail : vegaodm@outlook.com</p><p>Indiquez votre version d'iOS et la version de l'app ci-dessus ; cela accélère la réponse.</p></section>
+  </div>
+  <div class="lang-page" data-lang="it">
+    <h1>Assistenza</h1>
+    <p class="meta">Versione app: 1.0 (Build 1) · Pagina aggiornata: 17 novembre 2026</p>
+    <p class="intro">EaseDay è un diario del dolore per una persona, su un dispositivo. Ecco le risposte alle domande più frequenti.</p>
+    <section><h2>Come registro il dolore?</h2><p>Tocchi la parte del corpo che fa male. Se quella zona è già dolorante, si apre la registrazione esistente invece di crearne una nuova.</p><p>Scelga un numero da 0 a 10 — 0 = nessun dolore, 10 = il dolore più forte immaginabile.</p><p>Tocchi Salva. È tutto; nota, foto, nota vocale e parole per l'emozione sono facoltative.</p></section>
+    <section><h2>Come indico che il dolore è passato?</h2><p>Tocchi il pallino colorato sulla figura, o la registrazione nell'elenco, poi «Il dolore è passato».</p><p>Il pallino diventa un cerchio vuoto: l'episodio resta nella cronologia, semplicemente non fa più male.</p></section>
+    <section><h2>Come aggiungo un mio punto di dolore?</h2><p>Nella scheda del corpo tocchi «Il mio punto di dolore», poi il punto esatto e le dia un nome, per esempio «tallone sinistro, interno».</p><p>Viene salvato e riutilizzabile come qualsiasi altra zona.</p></section>
+    <section><h2>Come ingrandisco il testo o cambio lingua?</h2><p>Impostazioni, in fondo alla schermata iniziale.</p><p>Dimensione testo: Piccolo / Medio / Grande. Medio è già 22 pt e segue la dimensione di sistema; Grande aggiunge un passo.</p><p>Lingua elenca tutte e nove le lingue, ciascuna nella propria lingua.</p></section>
+    <section><h2>Dove sono foto e note vocali?</h2><p>Nella cartella dell'app: app File → Sul mio iPhone → EaseDay → EaseDayMedia.</p><p>I nomi iniziano con il numero della registrazione e contengono data e ora.</p></section>
+    <section><h2>Come faccio un backup?</h2><p>Impostazioni → Dati → Esporta dati. Il backup è il file del database; lo conservi in un posto sicuro.</p><p>Foto e note vocali non sono in quel file — copi anche la cartella EaseDayMedia da File.</p><p>Importare dati sostituisce tutto ciò che è nell'app: esporti prima se non è sicuro.</p></section>
+    <section><h2>Che cosa sblocca EaseDay Membro?</h2><p>La versione gratuita salva fino a 8 registrazioni del dolore. Con Membro il limite sparisce; tutto il resto è gratuito.</p><p>È un acquisto unico, non un abbonamento: nulla si rinnova e non c'è nulla da disdire.</p><p>Già acquistato su un altro dispositivo? Impostazioni → EaseDay Membro → Ripristina acquisti.</p></section>
+    <section><h2>I miei dati vengono inviati da qualche parte?</h2><p>No. EaseDay non ha account né server e non fa richieste di rete.</p><p>Condividere, salvare un JSON o aprire Pocket LLM avviene solo se lo tocca.</p></section>
+    <section><h2>L'app non è un medico. A chi parlo del dolore?</h2><p>EaseDay registra solo ciò che sente. Per dolori urgenti, nuovi o preoccupanti si rivolga a un professionista sanitario.</p></section>
+    <section><h2>Contatti</h2><p>Email: vegaodm@outlook.com</p><p>Indichi la versione di iOS e la versione dell'app qui sopra: rende la risposta più rapida.</p></section>
+  </div>
+  <div class="lang-page" data-lang="es">
+    <h1>Soporte</h1>
+    <p class="meta">Versión de la app: 1.0 (Build 1) · Página actualizada: 17 de noviembre de 2026</p>
+    <p class="intro">EaseDay es un diario del dolor para una persona, en un dispositivo. Estas son las respuestas a las preguntas más frecuentes.</p>
+    <section><h2>¿Cómo registro el dolor?</h2><p>Toque la parte del cuerpo que le duele. Si esa zona ya está dolorida, se abre su registro en lugar de crear uno nuevo.</p><p>Elija un número del 0 al 10: 0 = sin dolor, 10 = el peor dolor imaginable.</p><p>Toque Guardar. Eso es todo; la nota, la foto, la nota de voz y las palabras de emoción son opcionales.</p></section>
+    <section><h2>¿Cómo indico que el dolor ha parado?</h2><p>Toque el punto de color en la figura, o el registro en la lista, y luego «El dolor ha parado».</p><p>El punto pasa a ser un círculo hueco: el episodio sigue en el historial, solo que ya no duele.</p></section>
+    <section><h2>¿Cómo añado mi propio punto de dolor?</h2><p>En la tarjeta del cuerpo, toque «Mi propio punto de dolor», luego el lugar exacto y póngale un nombre, por ejemplo «talón izquierdo, por dentro».</p><p>Se guarda y puede usarlo como cualquier otra zona.</p></section>
+    <section><h2>¿Cómo agrando el texto o cambio de idioma?</h2><p>Ajustes, al final de la pantalla de inicio.</p><p>Tamaño del texto: Pequeño / Mediano / Grande. Mediano ya es 22 pt y sigue el tamaño del sistema; Grande añade un paso.</p><p>Idioma muestra los nueve idiomas, cada uno en su propia lengua.</p></section>
+    <section><h2>¿Dónde están mis fotos y notas de voz?</h2><p>En la carpeta de la app: app Archivos → En mi iPhone → EaseDay → EaseDayMedia.</p><p>Los nombres empiezan por el número del registro e incluyen fecha y hora.</p></section>
+    <section><h2>¿Cómo hago una copia de seguridad?</h2><p>Ajustes → Datos → Exportar datos. La copia es el archivo de la base de datos; guárdelo en un lugar seguro.</p><p>Las fotos y notas de voz no están en ese archivo: copie también la carpeta EaseDayMedia desde Archivos.</p><p>Importar datos reemplaza todo lo que hay en la app: exporte antes si tiene dudas.</p></section>
+    <section><h2>¿Qué desbloquea EaseDay Miembro?</h2><p>La versión gratuita guarda hasta 8 registros de dolor. Miembro elimina ese límite; el resto es gratis para todos.</p><p>Es una compra única, no una suscripción: nada se renueva y no hay nada que cancelar.</p><p>¿Ya lo compró en otro dispositivo? Ajustes → Miembro de EaseDay → Restaurar compras.</p></section>
+    <section><h2>¿Se envían mis datos a algún sitio?</h2><p>No. EaseDay no tiene cuenta ni servidor y no hace peticiones de red.</p><p>Compartir, guardar un JSON o abrir Pocket LLM solo ocurre si usted lo toca.</p></section>
+    <section><h2>La app no es un médico. ¿A quién pregunto por mi dolor?</h2><p>EaseDay solo registra lo que usted siente. Ante un dolor urgente, nuevo o preocupante, contacte con un profesional sanitario.</p></section>
+    <section><h2>Contacto</h2><p>Correo: vegaodm@outlook.com</p><p>Indique su versión de iOS y la versión de la app de arriba; acelera la respuesta.</p></section>
+  </div>
+  <div class="lang-page" data-lang="nl">
+    <h1>Ondersteuning</h1>
+    <p class="meta">App-versie: 1.0 (Build 1) · Pagina bijgewerkt: 17 november 2026</p>
+    <p class="intro">EaseDay is een pijndagboek voor één persoon op één apparaat. Dit zijn de antwoorden op de meestgestelde vragen.</p>
+    <section><h2>Hoe leg ik pijn vast?</h2><p>Tik op het lichaamsdeel dat pijn doet. Is daar al een lopende registratie, dan opent die in plaats van een nieuwe.</p><p>Kies een getal van 0 tot 10 — 0 is geen pijn, 10 is de ergste pijn die u zich kunt voorstellen.</p><p>Tik op Bewaren. Dat is de hele registratie; een notitie, foto, spraaknotitie en de gevoelswoorden zijn extra.</p></section>
+    <section><h2>Hoe geef ik aan dat de pijn weg is?</h2><p>Tik op de gekleurde stip op de figuur, of op de registratie in de lijst, en dan op ‘Pijn is gestopt’.</p><p>De stip wordt een open cirkel: de episode blijft in de geschiedenis, het doet alleen nu geen pijn.</p></section>
+    <section><h2>Hoe voeg ik mijn eigen pijnplek toe?</h2><p>Tik in de lichaamskaart op ‘Eigen pijnplek’, dan op de exacte plek en geef die een naam, bijvoorbeeld ‘linkerhiel, binnenkant’.</p><p>De plek wordt bewaard en is daarna net als elke andere plek te gebruiken.</p></section>
+    <section><h2>Hoe maak ik alles groter of wissel ik van taal?</h2><p>Instellingen, onderaan het startscherm.</p><p>Tekstgrootte: Klein / Middel / Groot. Middel is al 22 pt en volgt uw systeemgrootte; Groot is één stap groter.</p><p>Taal toont alle negen talen, elk in de eigen taal.</p></section>
+    <section><h2>Waar staan mijn foto's en spraaknotities?</h2><p>In de eigen map van de app: app Bestanden → Op mijn iPhone → EaseDay → EaseDayMedia.</p><p>Bestandsnamen beginnen met het registratienummer en bevatten datum en tijd.</p></section>
+    <section><h2>Hoe maak ik een back-up?</h2><p>Instellingen → Gegevens → Gegevens exporteren. De back-up is het databasebestand; bewaar het veilig.</p><p>Foto's en spraaknotities zitten niet in dat bestand — kopieer ook de map EaseDayMedia uit Bestanden.</p><p>Gegevens importeren vervangt alles wat in de app staat: exporteer eerst als u twijfelt.</p></section>
+    <section><h2>Wat ontgrendelt EaseDay-lid?</h2><p>De gratis versie bewaart maximaal 8 pijnregistraties. Lid haalt die grens weg; al het andere is gratis.</p><p>Het is een eenmalige aankoop, geen abonnement: niets wordt verlengd en er valt niets op te zeggen.</p><p>Al gekocht op een ander apparaat? Instellingen → EaseDay-lid → Aankopen herstellen.</p></section>
+    <section><h2>Worden mijn gegevens ergens naartoe gestuurd?</h2><p>Nee. EaseDay heeft geen account en geen server en doet geen netwerkverzoeken.</p><p>Delen, een JSON bewaren of Pocket LLM openen gebeurt alleen als u erop tikt.</p></section>
+    <section><h2>De app is geen dokter. Aan wie vraag ik naar mijn pijn?</h2><p>EaseDay legt alleen vast wat u voelt. Neem bij plotselinge, nieuwe of verontrustende pijn contact op met een zorgverlener.</p></section>
+    <section><h2>Contact</h2><p>E-mail: vegaodm@outlook.com</p><p>Vermeld uw iOS-versie en de app-versie hierboven; dat maakt antwoorden sneller.</p></section>
+  </div>
+  <div class="lang-page" data-lang="zh-Hans">
+    <h1>支持</h1>
+    <p class="meta">应用版本：1.0（Build 1）· 页面更新：2026 年 11 月 17 日</p>
+    <p class="intro">EaseDay 是给一个人在单台设备上使用的疼痛日记。以下是常见问题的答复。</p>
+    <section><h2>怎样记录疼痛？</h2><p>点一下疼痛的身体部位。如果该部位仍在疼痛，会打开原有记录，而不是新建一条。</p><p>选择一个 0 到 10 的数字：0 表示不痛，10 表示您能想象的最痛。</p><p>点「保存」。这就完成了；备注、照片、录音与感受词都是可选项。</p></section>
+    <section><h2>怎样表示疼痛已经停止？</h2><p>点人体图上的彩色圆点，或列表中的那条记录，然后点「疼痛已停止」。</p><p>圆点会变成空心圈：这条记录仍留在历史里，只是现在不痛了。</p></section>
+    <section><h2>怎样添加自己的疼痛部位？</h2><p>在人体图卡片中点「添加我的疼痛部位」，再点人体上准确的位置并命名，例如「左脚跟内侧」。</p><p>保存后即可像其他部位一样反复使用。</p></section>
+    <section><h2>怎样把字调大、怎样切换语言？</h2><p>首页底部的「设置」。</p><p>字号有 小 / 中 / 大。中已经是 22pt，并跟随系统字号；大再大一档。</p><p>语言列出全部九种语言，每种都用其本身的语言书写。</p></section>
+    <section><h2>照片和录音在哪里？</h2><p>在应用自己的文件夹里：「文件」App → 我的 iPhone → EaseDay → EaseDayMedia。</p><p>文件名以记录编号开头，并包含日期时间，拷出去也知道属于哪条记录。</p></section>
+    <section><h2>怎样备份记录？</h2><p>设置 → 数据 → 导出数据。备份文件就是数据库文件，请妥善保存。</p><p>照片与录音不在该文件内 —— 如需一并保留，请从「文件」App 另拷 EaseDayMedia 文件夹。</p><p>导入数据会替换应用内的全部内容，如不确定请先导出。</p></section>
+    <section><h2>EaseDay 会员解锁什么？</h2><p>免费版最多保存 8 条疼痛记录，会员取消此上限；其他功能对所有人免费。</p><p>一次性买断，不是订阅：不会续费，也没有需要取消的项目。</p><p>已在另一台设备购买？设置 → EaseDay 会员 → 恢复购买。</p></section>
+    <section><h2>我的数据会被发送到别处吗？</h2><p>不会。EaseDay 没有账号、没有服务器，也不发起任何网络请求。</p><p>分享、保存 JSON 或打开 Pocket LLM 只有在您主动点按时才会发生。</p></section>
+    <section><h2>这个应用不是医生，疼痛该问谁？</h2><p>EaseDay 只记录您的感受。若疼痛突发、剧烈或让您担心，请联系医疗专业人员。</p></section>
+    <section><h2>联系我们</h2><p>邮箱：vegaodm@outlook.com</p><p>请附上您的 iOS 版本和上面的应用版本，回复会更快。</p></section>
+  </div>
+  <div class="lang-page" data-lang="zh-Hant">
+    <h1>支援</h1>
+    <p class="meta">應用程式版本：1.0（Build 1）· 頁面更新：2026 年 11 月 17 日</p>
+    <p class="intro">EaseDay 是給一個人在單一裝置上使用的疼痛日記。以下是常見問題的答覆。</p>
+    <section><h2>怎樣記錄疼痛？</h2><p>點一下疼痛的身體部位。若該部位仍在疼痛，會開啟原有紀錄，而不是新增一筆。</p><p>選擇一個 0 到 10 的數字：0 表示不痛，10 表示您能想像的最痛。</p><p>點「儲存」。這樣就完成了；備註、照片、錄音與感受詞都是選填。</p></section>
+    <section><h2>怎樣表示疼痛已經停止？</h2><p>點人体圖上的彩色圓點，或清單中的那筆紀錄，然後點「疼痛已停止」。</p><p>圓點會變成空心圈：這筆紀錄仍留在歷史中，只是現在不痛了。</p></section>
+    <section><h2>怎樣新增自己的疼痛部位？</h2><p>在人体圖卡片中點「新增我的疼痛部位」，再點人体上準確的位置並命名，例如「左腳跟內側」。</p><p>儲存後即可像其他部位一樣重複使用。</p></section>
+    <section><h2>怎樣把字調大、怎樣切換語言？</h2><p>首頁底部的「設定」。</p><p>字級有 小 / 中 / 大。中已經是 22pt，並跟隨系統字級；大再大一級。</p><p>語言列出全部九種語言，每種都用其本身的語言書寫。</p></section>
+    <section><h2>照片和錄音在哪裡？</h2><p>在應用程式自己的資料夾裡：「檔案」App → 我的 iPhone → EaseDay → EaseDayMedia。</p><p>檔名以紀錄編號開頭，並包含日期時間，拷出去也知道屬於哪一筆。</p></section>
+    <section><h2>怎樣備份紀錄？</h2><p>設定 → 資料 → 匯出資料。備份檔就是資料庫檔案，請妥善保存。</p><p>照片與錄音不在該檔案內 —— 如需一併保留，請從「檔案」App 另拷 EaseDayMedia 資料夾。</p><p>匯入資料會取代應用程式內全部內容，如不確定請先匯出。</p></section>
+    <section><h2>EaseDay 會員解鎖什麼？</h2><p>免費版最多儲存 8 筆疼痛紀錄，會員取消此上限；其他功能對所有人免費。</p><p>一次性買斷，不是訂閱：不會續訂，也沒有需要取消的項目。</p><p>已在另一台裝置購買？設定 → EaseDay 會員 → 還原購買。</p></section>
+    <section><h2>我的資料會被傳送到別處嗎？</h2><p>不會。EaseDay 沒有帳號、沒有伺服器，也不發起任何網路請求。</p><p>分享、儲存 JSON 或開啟 Pocket LLM 只有在您主動點按時才會發生。</p></section>
+    <section><h2>這個應用程式不是醫師，疼痛該問誰？</h2><p>EaseDay 只記錄您的感受。若疼痛突然、劇烈或讓您擔心，請聯繫醫療專業人員。</p></section>
+    <section><h2>聯絡我們</h2><p>電子郵件：vegaodm@outlook.com</p><p>請附上您的 iOS 版本和上面的應用程式版本，回覆會更快。</p></section>
+  </div>
+  <div class="lang-page" data-lang="ja">
+    <h1>サポート</h1>
+    <p class="meta">アプリのバージョン：1.0（Build 1）· ページ更新日：2026年11月17日</p>
+    <p class="intro">EaseDay は、1 台の端末で 1 人が使う痛みの日記です。よくある質問への回答をまとめました。</p>
+    <section><h2>痛みはどう記録しますか？</h2><p>痛む体の部位をタップします。その部位がまだ痛んでいる場合は、新規ではなく既存の記録が開きます。</p><p>0〜10 の数字を選びます。0 は痛みなし、10 は想像できる最大の痛みです。</p><p>「保存」をタップします。これで完了です。メモ、写真、音声メモ、気持ちの言葉はすべて任意です。</p></section>
+    <section><h2>痛みがおさまったことはどう示しますか？</h2><p>人体図の色の付いた丸、または一覧の記録をタップし、「痛みがおさまった」をタップします。</p><p>丸は輪郭だけの表示になります。記録は履歴に残り、今は痛くないという意味になります。</p></section>
+    <section><h2>自分の痛みの場所を追加するには？</h2><p>人体図のカードで「自分の痛みの場所を追加」をタップし、図の正確な位置をタップして名前を付けます（例：「左かかとの内側」）。</p><p>保存すると、ほかの部位と同じように何度でも使えます。</p></section>
+    <section><h2>文字を大きくする・言語を変えるには？</h2><p>ホーム画面の下にある「設定」。</p><p>文字サイズ：小／中／大。中はすでに 22pt で、システムの文字サイズに従います。大はその 1 段階上です。</p><p>言語には 9 言語が並び、それぞれの言語で表示されます。</p></section>
+    <section><h2>写真と音声メモはどこにありますか？</h2><p>アプリのフォルダ内です：「ファイル」アプリ → このiPhone内 → EaseDay → EaseDayMedia。</p><p>ファイル名は記録番号で始まり、日時が含まれます。</p></section>
+    <section><h2>記録のバックアップは？</h2><p>設定 → データ → データを書き出す。バックアップはデータベースファイルなので、安全な場所に保管してください。</p><p>写真と音声メモはそのファイルに含まれません。必要なら「ファイル」アプリから EaseDayMedia フォルダもコピーしてください。</p><p>データを読み込むと現在の内容はすべて置き換わります。不安なときは先に書き出してください。</p></section>
+    <section><h2>EaseDay メンバーで何が使えますか？</h2><p>無料版は痛みの記録を 8 件まで保存できます。メンバーはこの上限がなくなります。ほかの機能はすべて無料です。</p><p>買い切りの購入で、サブスクリプションではありません。更新も解約もありません。</p><p>別の端末で購入済みの場合は、設定 → EaseDay メンバー → 購入を復元。</p></section>
+    <section><h2>データはどこかに送られますか？</h2><p>いいえ。EaseDay にはアカウントもサーバーもなく、ネットワーク通信も行いません。</p><p>共有、JSON の保存、Pocket LLM の起動は、タップしたときだけ行われます。</p></section>
+    <section><h2>このアプリは医師ではありません。痛みは誰に相談すれば？</h2><p>EaseDay は感じたことを記録するだけです。急な痛み、新しい痛み、気になる痛みは医療機関にご相談ください。</p></section>
+    <section><h2>お問い合わせ</h2><p>メール：vegaodm@outlook.com</p><p>iOS のバージョンと上記のアプリのバージョンをお知らせいただくと、返信が早くなります。</p></section>
+  </div>
+  <footer>EaseDay · Pain Diary &amp; Daily Tracker · © 2026 Vega Health</footer>
+</div>
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('.lang-switch button');
+    var pages = document.querySelectorAll('.lang-page');
+    function show(lang) {
+      pages.forEach(function (page) { page.classList.toggle('is-active', page.dataset.lang === lang); });
+      buttons.forEach(function (button) {
+        var active = button.dataset.lang === lang;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      document.documentElement.lang = lang;
+    }
+    buttons.forEach(function (button) { button.addEventListener('click', function () { show(button.dataset.lang); }); });
+    var preferred = (navigator.language || 'en').toLowerCase();
+    var match = 'en';
+    if (preferred.indexOf('zh') === 0) match = (preferred.indexOf('hant') >= 0 || preferred.indexOf('tw') >= 0 || preferred.indexOf('hk') >= 0) ? 'zh-Hant' : 'zh-Hans';
+    else if (preferred.indexOf('de') === 0) match = 'de';
+    else if (preferred.indexOf('fr') === 0) match = 'fr';
+    else if (preferred.indexOf('it') === 0) match = 'it';
+    else if (preferred.indexOf('es') === 0) match = 'es';
+    else if (preferred.indexOf('nl') === 0) match = 'nl';
+    else if (preferred.indexOf('ja') === 0) match = 'ja';
+    show(match);
+  })();
+</script>
 </body>
 </html>
