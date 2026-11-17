@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support — Spendly Pocket Assistant</title>
+<meta name="description" content="Support and frequently asked questions for Spendly Pocket Assistant, a local-first personal assistant for iPhone.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --fg: #14161a;
+    --muted: #5b6472;
+    --bg: #ffffff;
+    --card: #f5f6f8;
+    --line: #e3e6ec;
+    --accent: #0b6bff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg: #eef1f6;
+      --muted: #a3adbd;
+      --bg: #0e1116;
+      --card: #171b22;
+      --line: #262c36;
+      --accent: #6aa8ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 40px 20px 80px;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 720px; margin: 0 auto; }
+  header { margin-bottom: 32px; }
+  .badge {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  h1 { font-size: 32px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: 0; }
+  h2 { font-size: 20px; margin: 36px 0 10px; letter-spacing: -0.01em; }
+  h3 { font-size: 16px; margin: 22px 0 6px; }
+  p { margin: 8px 0; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 20px 0;
+  }
+  .card p:first-child { margin-top: 0; }
+  .card p:last-child { margin-bottom: 0; }
+  details { border-bottom: 1px solid var(--line); padding: 12px 0; }
+  details:last-of-type { border-bottom: 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "▸ "; color: var(--muted); }
+  details[open] summary::before { content: "▾ "; }
+  details p, details ul { color: var(--fg); }
+  ul { padding-left: 20px; }
+  li { margin: 6px 0; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; }
+  a { color: var(--accent); }
+  .cta {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+  }
+  nav a { margin-right: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="badge">Support</span>
+    <h1>Spendly Pocket Assistant</h1>
+    <p class="sub">A local-first personal assistant for iPhone. Type or dictate a message; everything is stored on your device.</p>
+    <nav class="sub" style="margin-top:14px">
+      <a href="./index.html">Privacy policy</a>
+      <a href="mailto:vegaodm@outlook.com">Contact</a>
+    </nav>
+  </header>
+
+  <div class="card">
+    <p><strong>Need help?</strong> Email
+    <a href="mailto:vegaodm@outlook.com">vegaodm@outlook.com</a> and include your iOS
+    version, the app version (Settings → About) and, if a reply failed, whether
+    the companion app had a model loaded. We usually answer within two business days.</p>
+    <a class="cta" href="mailto:vegaodm@outlook.com?subject=Pocket%20Assistant%20support">Email support</a>
+  </div>
+
+  <h2>Getting started</h2>
+  <details open>
+    <summary>Do I need another app?</summary>
+    <p>Yes. Pocket Assistant does not include a language model. Install one of our two
+    companion apps on the same iPhone and load a model there:</p>
+    <ul>
+      <li><strong>Pocket LLM Chat</strong> — choose between LFM3 1.7B (about 1.0&nbsp;GB,
+          recommended) and Bonsai 2B (about 1.2&nbsp;GB).</li>
+      <li><strong>Pocket LLMG</strong> — Gemma 4 E2B Instruct (text-only, 4-bit, about
+          2.5&nbsp;GiB); it ships this one model.</li>
+    </ul>
+    <p>Then in Pocket Assistant open Settings → Assistant provider and pick the app you
+    installed. Both apps must be signed by the same developer so they can share the
+    hand-off folder. Only one is needed; you can switch between them at any time.</p>
+  </details>
+  <details>
+    <summary>Which model should I use?</summary>
+    <p>It depends on the app you installed, and Settings → Recommended model always
+    names the right one for the provider you picked.</p>
+    <ul>
+      <li><strong>Pocket LLM Chat — LFM3 1.7B</strong> is recommended: it follows the
+          structured answer format reliably, including dates in your local timezone.
+          <strong>Bonsai 2B</strong> is supported and uses much less memory, but it
+          skips the structured part more often; Pocket Assistant then falls back to
+          reading your message directly, so records are still saved — you just get no
+          written summary.</li>
+      <li><strong>Pocket LLMG — Gemma 4 E2B Instruct</strong> is the only model that app
+          offers, so there is nothing to choose.</li>
+    </ul>
+  </details>
+  <details>
+    <summary>How should I phrase a message?</summary>
+    <p>Records keep your own wording and language; nothing is translated. The app interface
+    itself is English.</p>
+    <p>One thing per message works best:</p>
+    <ul>
+      <li>“Remind me to send the invoice tomorrow at 9 AM”</li>
+      <li>“I spent 68 CNY on lunch with the team”</li>
+      <li>“Meeting with Tom on Friday at 9 AM about the mobile release”</li>
+      <li>“Idea: a weekly review every Friday afternoon”</li>
+      <li>“Note that the office Wi-Fi password is on the fridge”</li>
+    </ul>
+    <p>To choose the kind, lead with the word:</p>
+    <ul>
+      <li><strong>Note</strong> — “Note that…”, “记录：…”, “记一下：…” keeps information
+          you want to find again (a fact, a summary, a phone number).</li>
+      <li><strong>Idea</strong> — “Idea:…”, “想法：…”, “灵感：…” records something to
+          explore later (a possibility, a suggestion, a “what if”).</li>
+      <li><strong>Task</strong> — “Remind me…”, “提醒我…”, “记得…” adds a to-do, with a
+          due time when you give one.</li>
+    </ul>
+    <p>Ask a question and say you want it kept, and the answer is filed as a note or as
+    ideas:</p>
+    <ul>
+      <li>“Explain daylight saving time in two sentences and save it as a note”</li>
+      <li>“解释一下为什么手机会发热，然后记一下”</li>
+      <li>“Give me three ideas for a weekend trip nearby and save them as ideas”</li>
+      <li>“帮我想几个减少开会的方法，存成想法”</li>
+    </ul>
+    <p>The note keeps a short summary, not the whole answer, so it stays readable next to
+    your other records.</p>
+
+    <h3>Building a knowledge base</h3>
+    <p>Ask for the same shape every time and the notes stay findable:</p>
+    <ul>
+      <li>name the subject: “Save a note titled <em>Compound interest</em>: what it is and
+          how it compounds, two sentences, tagged finance”</li>
+      <li>or in Chinese: “把复利是什么、怎么算的存成 note，标题就叫「复利」，加标签 finance”</li>
+      <li>ask for a summary, not a copy: “two sentences, standalone” keeps the record
+          readable months later</li>
+      <li>brainstorm into separate records: “three ideas for cutting meetings, save as
+          ideas, tag productivity”</li>
+    </ul>
+    <p>Find them again with the Search tab: full-text search covers the title, body and
+    tags, and the Records tab filters by Notes or Ideas.</p>
+
+    <p>To collect material on a topic, name the topic, say you want a note, and add a tag:</p>
+    <ul>
+      <li>“以「分布式一致性」为主题整理成一条 note，两个要点，标签 distributed”</li>
+      <li>“Notes on compound interest — three bullets, tag finance”</li>
+      <li>“分别给 CI/CD 和蓝绿部署各写一条 note，标签 devops”</li>
+    </ul>
+    <p>The companion app runs on your iPhone and has no internet access, so a note holds what
+    the model already knows — it cannot look up today's news. Ask it to flag uncertainty when
+    the topic is niche: “如果不确定就写明”.</p>
+    <p>A paragraph that mixes a meeting, a person and an expense is harder for a
+    small model and produces rougher records.</p>
+  </details>
+
+  <h2>Records</h2>
+  <details open>
+    <summary>How do I put a record aside without deleting it?</summary>
+    <p>Swipe a row rightwards (from its left edge) and tap <strong>Archive</strong>.
+    Archived records leave the list and stop reminding you, but they are kept: the toolbar
+    menu at the top left switches the whole screen to <em>Archived</em>, where swiping the
+    other way brings one back with <strong>Unarchive</strong>.</p>
+  </details>
+  <details>
+    <summary>I deleted something by accident</summary>
+    <p>Delete only moves a record to the <em>Deleted</em> view in the same toolbar menu.
+    Swipe it and tap <strong>Restore</strong> to bring it back. Nothing is removed for good
+    until you delete it from there (<strong>Delete forever</strong>), empty the Deleted
+    view, or erase all data.</p>
+  </details>
+  <details>
+    <summary>How do I delete everything at once?</summary>
+    <p>The toolbar menu in Records has <strong>Empty Deleted…</strong> (only the deleted
+    records) and <strong>Delete All Records…</strong> (active, archived and deleted). Both
+    show how many records they will remove and ask for confirmation. Settings → Erase all
+    data goes further and also removes the conversation and any pending request.</p>
+  </details>
+  <details>
+    <summary>Can I keep a conversation from the companion app as a record?</summary>
+    <p>Yes, from the other side: in Pocket LLM Chat or Pocket LLMG choose
+    <em>Send chat to Pocket Assistant</em> in the “…” menu. The conversation arrives in
+    Records as a note you can edit, search and delete like any other record.</p>
+  </details>
+  <details>
+    <summary>What does “Updated 1 record” mean?</summary>
+    <p>A reply that changed a record you already had — for example “change the meeting to
+    6PM” — merges into the existing row instead of creating a second one. “Saved” means new
+    records were added; “Updated” means existing ones were changed.</p>
+  </details>
+
+  <h2>Reminders and widgets</h2>
+  <details open>
+    <summary>How do I get a reminder?</summary>
+    <p>Allow notifications when the app asks (or turn them on in iOS Settings → Pocket
+    Assistant), then save a task with a due time or an event with a start time. The
+    notification arrives at that time and tapping it opens the record. Up to 60 reminders
+    are scheduled at once — soonest first; the rest are scheduled as earlier ones pass.</p>
+  </details>
+  <details>
+    <summary>How do I add a widget?</summary>
+    <p>Long-press the Home Screen, tap +, and search for Pocket Assistant. Three widgets are
+    available in the small and medium sizes: <strong>Quick Ask</strong> (opens the
+    composer), <strong>Records</strong> (recent records) and <strong>Search</strong> (jumps
+    straight to search). They read the same local database and show titles and dates
+    only.</p>
+  </details>
+
+  <h2>Dictation</h2>
+  <details open>
+    <summary>How do I dictate instead of typing?</summary>
+    <p>Press and hold the microphone to the left of the message field, speak, then release. The
+    text appears in the field — edit it if you like, then tap send. Nothing is sent until you do:
+    dictation only fills the composer.</p>
+  </details>
+  <details>
+    <summary>Which transcription should I choose?</summary>
+    <p>Settings → Voice input offers two options:</p>
+    <ul>
+      <li><strong>Whisper tiny.en</strong> — a model downloaded once (about 40&nbsp;MB) from
+      Hugging Face, or its mirror if that host is unreachable. Transcription then runs entirely on
+      the iPhone, including in airplane mode. Audio is never uploaded and never stored. This is the
+      private default.</li>
+      <li><strong>Apple Speech</strong> — the recogniser built into iOS. Nothing to download, but
+      Apple's speech services are involved: their privacy terms apply and recognition may use
+      network data. Pick this if you would rather not download a model.</li>
+    </ul>
+    <p>You can switch at any time; the model you downloaded stays until you delete it.</p>
+  </details>
+  <details>
+    <summary>Why did it ask to download something?</summary>
+    <p>Whisper is an on-device model, so the first dictation needs it locally. The prompt offers
+    three choices: download Whisper (about 40&nbsp;MB), use Apple Speech instead, or cancel. If the
+    main model host is unreachable the app switches to a mirror automatically, and the download
+    can be resumed from Settings → Voice input.</p>
+  </details>
+  <details>
+    <summary>Does dictation need the internet?</summary>
+    <p>Whisper: only for that first download. Apple Speech: no download, but Apple's recogniser
+    may use network data under their terms.</p>
+  </details>
+  <details>
+    <summary>Is my voice uploaded anywhere?</summary>
+    <p>With Whisper: no. Audio is transcribed on the device and discarded — never stored, never
+    sent to the companion app, never used for training. With Apple Speech, the audio is handled by
+    iOS speech recognition, which is governed by Apple's terms rather than ours.</p>
+  </details>
+  <details>
+    <summary>The microphone button is greyed out</summary>
+    <p>Apple Speech may be unavailable for your region or locale, and Whisper needs its model.
+    Open Settings → Voice input: download the model, or switch the option. The keyboard always
+    works.</p>
+  </details>
+  <details>
+    <summary>Dictation stopped after a second or two</summary>
+    <p>Recording ends automatically after about 1.2&nbsp;seconds of silence, and stops at 60
+    seconds. Speak in one go, or press again for another sentence — the new text is appended to
+    what you already have.</p>
+  </details>
+  <details>
+    <summary>It misheard a word</summary>
+    <p>Fix it in the field before sending — that is exactly why the transcript is editable.
+    Short, single-topic sentences transcribe best, which also makes the records cleaner.</p>
+  </details>
+  <details>
+    <summary>Which languages can I dictate?</summary>
+    <p>English in this version. Typed input can be any language; the records keep whatever
+    language you wrote in.</p>
+  </details>
+
+  <h2>Common questions</h2>
+  <details>
+    <summary>Why does the app jump to another app and come back?</summary>
+    <p>iOS allows only one app to be in the foreground, and the model lives in the
+    companion app (Pocket LLM Chat or Pocket LLMG). Pocket Assistant writes your message
+    to a shared folder, opens that app, waits for it to finish, and it hands the reply
+    back. Pocket Assistant then updates the bubble. The companion app shows a short
+    “Generating a reply…” screen during that hand-off instead of its own chat history.</p>
+  </details>
+  <details>
+    <summary>The reply says it was saved but the model wrote nothing</summary>
+    <p>That is the fallback: the model did not return a usable structured answer, so
+    Pocket Assistant read your own message and saved the record itself. Nothing is
+    lost; the record is marked for review in Records.</p>
+  </details>
+  <details>
+    <summary>What is the free limit?</summary>
+    <p>50 records. Reading, searching, editing and exporting are always free; the
+    cap only applies to new records. One one-time purchase removes it, with no
+    subscription.</p>
+  </details>
+  <details>
+    <summary>I bought the unlock on another iPhone</summary>
+    <p>Open Settings → Restore Purchases while signed in with the same Apple Account,
+    or use the Restore button on the unlock screen.</p>
+  </details>
+  <details>
+    <summary>Where is my data? Can I back it up?</summary>
+    <p>Everything is in a local database on your iPhone; there is no account and no
+    cloud copy. Use Settings → Export backup to write a JSON file wherever you like,
+    and Import backup to restore it on another device.</p>
+  </details>
+  <details>
+    <summary>How do I delete everything?</summary>
+    <p>Settings → <em>Erase all data</em> removes every record, message and pending request
+    from the device immediately. To clear records only, use the Records toolbar menu
+    (<em>Empty Deleted…</em> or <em>Delete All Records…</em>). Deleting the app also removes
+    its data.</p>
+  </details>
+  <details>
+    <summary>Troubleshooting a request that never finishes</summary>
+    <p>If a bubble stays on “Waiting for …”, check in this order:</p>
+    <ul>
+      <li>The companion app shows as <em>Installed</em> and has a model loaded (not only
+          downloaded).</li>
+      <li>Settings → Assistant provider is set to the app you installed, and “Shared
+          storage” reads Ready.</li>
+      <li>Both apps were updated from the same developer account, then relaunch
+          both.</li>
+      <li>After 120 seconds the bubble offers <em>Check result</em> and
+          <em>Retry</em>; a retry gets a fresh request.</li>
+    </ul>
+  </details>
+
+  <h2>Privacy</h2>
+  <p>Pocket Assistant has no account, no analytics and no server. Read the full
+  <a href="./index.html">privacy policy</a>.</p>
+
+  <footer>
+    <nav><a href="./index.html">Privacy</a><a href="./support.html">Support</a></nav>
+    <p>© 2026 Spendly · <a href="mailto:vegaodm@outlook.com">vegaodm@outlook.com</a></p>
+  </footer>
+</main>
+</body>
+</html>
